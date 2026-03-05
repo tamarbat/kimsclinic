@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kim's Acupuncture Scheduling Site
 
-## Getting Started
+Production-ready Next.js App Router site for a single-doctor acupuncture clinic with Supabase-backed scheduling and transactional notifications.
 
-First, run the development server:
+## ✅ Prerequisites
+
+- Node.js 20.9+ (Next.js 16 requires this)
+- Supabase project (Postgres)
+- Twilio account for SMS confirmations
+- SendGrid API key for email confirmations (or update `lib/notifications.ts` for another provider)
+
+## 🚀 Local setup
+
+1. Install dependencies.
+2. Copy `.env.example` to `.env.local` and fill values.
+3. Apply the Supabase schema.
+4. Run the dev server.
+
+```bash
+npm install
+npm run dev
+```
+
+## 📦 Environment variables
+
+Set these in `.env.local` (and in Vercel):
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (server only)
+- `TWILIO_ACCOUNT_SID`
+- `TWILIO_AUTH_TOKEN`
+- `TWILIO_FROM_NUMBER`
+- `EMAIL_PROVIDER_API_KEY`
+- `EMAIL_FROM`
+- `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.com`)
+
+## 🗄️ Supabase schema
+
+Use the SQL in `supabase/schema.sql` to create tables, constraints, and RLS policies.
+
+## 🧪 Running locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🚢 Deploying to Vercel
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Push this repository to GitHub.
+2. Import into Vercel and set environment variables.
+3. Ensure Supabase is reachable and schema applied.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧠 Notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Booking is API-only; client never sees Supabase service role keys.
+- Appointment slots are 45 minutes, 9:00am–5:00pm MT (last start at 4:00pm).
+- All availability is computed in `America/Denver` time.
